@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Jumper",
+  "version": "1.0",
+  "description": "Jumps to previous/next user queries in a chat.",
+  
+  "content_scripts": [
+    {
+      "matches": ["*://chatgpt.com/*", "*://gemini.google.com/*"], 
+      "js": ["contentScript.js"]
+    }
+  ],
+  
+  "commands": {
+    "jump-prev": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Up"
+      },
+      "description": "Jump to previous user query"
+    },
+    "jump-next": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Down"
+      },
+      "description": "Jump to next user query"
+    }
+  },
+  "background": {
+	"service_worker": "background.js"
+	},
+  "permissions": ["tabs"]
+	
+
+}
